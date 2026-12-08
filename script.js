@@ -93,36 +93,45 @@ parent.appendChild(tracker);
 }
 
 // creating Buttons
-function createButton(parent, value) {
-const button = document.createElement("button");
+      // creating Buttons
+      function createButton(parent, value) {
+        const button = document.createElement("button");
 
-button.textContent = value;
-button.id = value.toLowerCase();
+        button.textContent = value;
+        button.id = value.toLowerCase();
 
-// styles for button
-button.style.margin = "20px 30px";
-button.style.padding = "10px 25px";
-button.style.border = "none";
-button.style.backgroundColor = "green";
-button.style.color = "white";
-button.style.borderRadius = "8px";
-button.style.cursor = "pointer";
-button.style.fontSize = "16px";
-button.style.transition = "opacity 0.3s ease";
+        // styles for button
+        button.style.margin = "20px 30px";
+        button.style.padding = "10px 25px";
+        button.style.border = "none";
+        button.style.backgroundColor = "green";
+        button.style.color = "white";
+        button.style.borderRadius = "8px";
+        button.style.cursor = "pointer";
+        button.style.fontSize = "16px";
+        button.style.transition = "opacity 0.3s ease";
 
-parent.appendChild(button);
+        // Disable 'Previous' BEFORE appending it to the DOM
+        if (value === "Previous") {
+          button.disabled = true;
+          button.setAttribute("disabled", "");
+          button.style.opacity = "0.5";
+          button.style.cursor = "not-allowed";
+        }
 
-button.addEventListener("click", () => {
-  if (value === "Previous" && count > 1) {
-	count--;
-  }
-  if (value === "Next" && count < totalCircles) {
-	count++;
-  }
+        parent.appendChild(button);
 
-  updateUI();
-});
-}
+        button.addEventListener("click", () => {
+          if (value === "Previous" && count > 1) {
+            count--;
+          }
+          if (value === "Next" && count < totalCircles) {
+            count++;
+          }
+
+          updateUI();
+        });
+      }
 
 function updateUI() {
 const prevBtn = document.getElementById("previous");

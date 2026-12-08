@@ -1,179 +1,177 @@
-//your JS code here. If required.
-let currentStep = 1;
-const totalSteps = 5;
+let count = 0;
+      const totalCircles = 5;
 
-createUI();
+      const body = document.body;
+      body.style.height = "100vh";
+      body.style.width = "100vw";
+      body.style.padding = 0;
+      body.style.margin = 0;
+      body.style.display = "flex";
+      body.style.justifyContent = "center";
+      body.style.alignItems = "center";
+      body.style.flexDirection = "column";
 
-function createUI() {
-// Body Styling
-body.style.margin = “0”;
-body.style.height = “100vh”;
-body.style.display = “flex”;
-body.style.flexDirection = “column”;
-body.style.justifyContent = “center”;
-body.style.alignItems = “center”;
-body.style.background = “#0F172A”;
-body.style.fontFamily = “Arial, sans-serif”;
+      createContainer();
+      createButtonDiv();
 
-// Container
-const container = document.createElement(“div”);
-container.id = “container”;
-container.style.position = “relative”;
-container.style.width = “600px”;
-container.style.display = “flex”;
-container.style.justifyContent = “space-between”;
-container.style.alignItems = “center”;
-container.style.marginBottom = “40px”;
+      function createContainer() {
+        const container = document.createElement("div");
 
-body.appendChild(container);
+        container.style.height = "200px";
+        container.style.width = "500px";
+        container.style.display = "flex";
+        container.style.justifyContent = "space-between";
+        container.style.alignItems = "center";
+        container.style.position = "relative";
 
-// Progress Background
-const progress = document.createElement(“div”);
-progress.id = “progress”;
-progress.style.position = “absolute”;
-progress.style.top = “50%“;
-progress.style.left = “0”;
-progress.style.width = “100%“;
-progress.style.height = “6px”;
-progress.style.background = “#D1D5DB”;
-progress.style.transform = “translateY(-50%)“;
-progress.style.borderRadius = “10px”;
-progress.style.zIndex = “0";
+        body.appendChild(container);
 
-container.appendChild(progress);
+        createProgressBar(container);
+        createTracker(container);
+        createCircles(container);
+      }
 
-// Progress Tracker
-const tracker = document.createElement(“div”);
-tracker.id = “tracker”;
-tracker.style.height = “100%“;
-tracker.style.width = “0%“;
-tracker.style.background = “#22C55E”;
-tracker.style.borderRadius = “10px”;
-tracker.style.transition = “0.3s”;
+      // division with buttons
+      function createButtonDiv() {
+        const division = document.createElement("div");
 
-progress.appendChild(tracker);
+        createButton(division, "Previous");
+        createButton(division, "Next");
 
-// Circles
-for (let i = 1; i <= totalSteps; i++) {
-const circle = document.createElement(“div”);
-circle.id = circle-${i};
-circle.classList.add(“circle”);
+        body.appendChild(division);
+      }
 
-circle.style.width = "50px";
-circle.style.height = "50px";
-circle.style.borderRadius = "50%";
-circle.style.background = "white";
-circle.style.border = "3px solid #22c55e";
-circle.style.display = "flex";
-circle.style.justifyContent = "center";
-circle.style.alignItems = "center";
-circle.style.fontWeight = "bold";
-circle.style.fontSize = "18px";
-circle.style.zIndex = "1";
-circle.style.transition = "0.3s";
+      // creating circles
+      function createCircles(container) {
+        for (let i = 0; i < totalCircles; i++) {
+          const circle = document.createElement("div");
+          circle.id = `circle-${i + 1}`;
+          circle.textContent = i + 1;
 
-circle.textContent = i;
+          circle.style.height = "60px";
+          circle.style.width = "60px";
+          circle.style.border = "3px solid #e0e0e0";
+          circle.style.backgroundColor = "white";
+          circle.style.borderRadius = "50%";
+          circle.style.display = "flex";
+          circle.style.justifyContent = "center";
+          circle.style.alignItems = "center";
+          circle.style.fontWeight = "bold";
+          circle.style.fontFamily = "sans-serif";
+          circle.style.zIndex = "1";
 
-if (i === 1) {
-  circle.classList.add("active");
-  activateCircle(circle);
-}
+          // Smooth transition for circle border and color
+          circle.style.transition = "all 0.4s ease";
 
-container.appendChild(circle);
+          container.appendChild(circle);
+        }
+      }
 
-}
+      // creating background progress bar line
+      function createProgressBar(parent) {
+        const pb = document.createElement("div");
+        pb.id = "progress";
 
-// Buttons Container
-const btnContainer = document.createElement(“div”);
-btnContainer.style.display = “flex”;
-btnContainer.style.gap = “15px”;
+        pb.style.width = "100%";
+        pb.style.height = "6px";
+        pb.style.backgroundColor = "#e0e0e0";
+        pb.style.position = "absolute";
+        pb.style.top = "50%";
+        pb.style.transform = "translateY(-50%)";
+        pb.style.zIndex = "0";
 
-body.appendChild(btnContainer);
+        parent.appendChild(pb);
+      }
 
-// Previous Button
-const prevBtn = document.createElement(“button”);
-prevBtn.id = “prev”;
-prevBtn.textContent = “Previous”;
-prevBtn.disabled = true;
+      // creating active green tracker line
+      function createTracker(parent) {
+        const tracker = document.createElement("div");
+        tracker.id = "tracker";
 
-styleButton(prevBtn);
+        tracker.style.width = "0%";
+        tracker.style.height = "6px";
+        tracker.style.backgroundColor = "green";
+        tracker.style.position = "absolute";
+        tracker.style.top = "50%";
+        tracker.style.transform = "translateY(-50%)";
+        tracker.style.zIndex = "0";
 
-// Next Button
-const nextBtn = document.createElement(“button”);
-nextBtn.id = “next”;
-nextBtn.textContent = “Next”;
+        // Smooth transition for the bar width
+        tracker.style.transition = "width 0.4s ease";
 
-styleButton(nextBtn);
+        parent.appendChild(tracker);
+      }
 
-btnContainer.append(prevBtn, nextBtn);
+      // creating Buttons
+      function createButton(parent, value) {
+        const button = document.createElement("button");
 
-prevBtn.addEventListener(“click”, previousStep);
-nextBtn.addEventListener(“click”, nextStep);
+        button.textContent = value;
+        button.id = value.toLowerCase();
 
-updateProgress();
-}
+        // styles for button
+        button.style.margin = "20px 30px";
+        button.style.padding = "10px 25px";
+        button.style.border = "none";
+        button.style.backgroundColor = "green";
+        button.style.color = "white";
+        button.style.borderRadius = "8px";
+        button.style.cursor = "pointer";
+        button.style.fontSize = "16px";
+        button.style.transition = "opacity 0.3s ease";
 
-function styleButton(button) {
-button.style.padding = “10px 25px”;
-button.style.border = “none”;
-button.style.borderRadius = “8px”;
-button.style.background = “#2563EB”;
-button.style.color = “white”;
-button.style.fontSize = “16px”;
-button.style.cursor = “pointer”;
-}
+        parent.appendChild(button);
 
-function activateCircle(circle) {
-circle.style.background = “#22C55E”;
-circle.style.color = “white”;
-circle.style.boxShadow = “0 0 15px #22C55E”;
-}
+        if (value === "Previous") {
+          button.disabled = true;
+          button.style.opacity = "0.5";
+          button.style.cursor = "not-allowed";
+        }
 
-function deactivateCircle(circle) {
-circle.style.background = “white”;
-circle.style.color = “black”;
-circle.style.boxShadow = “none”;
-}
+        button.addEventListener("click", () => {
+          if (value === "Previous" && count > 0) {
+            count--;
+          }
+          if (value === "Next" && count < totalCircles) {
+            count++;
+          }
 
-function nextStep() {
-if (currentStep < totalSteps) {
-currentStep++;
-updateProgress();
-}
-}
+          updateUI();
+        });
+      }
 
-function previousStep() {
-if (currentStep > 1) {
-currentStep--;
-updateProgress();
-}
-}
+      function updateUI() {
+        const prevBtn = document.getElementById("previous");
+        const nextBtn = document.getElementById("next");
+        const tracker = document.getElementById("tracker");
 
-function updateProgress() {
-for (let i = 1; i <= totalSteps; i++) {
-const circle = document.getElementById(circle-${i});
+        // 1. Update button disabled state & visual opacity
+        prevBtn.disabled = count === 0;
+        prevBtn.style.opacity = count === 0 ? "0.5" : "1";
+        prevBtn.style.cursor = count === 0 ? "not-allowed" : "pointer";
 
-if (i <= currentStep) {
-  circle.classList.add("active");
-  activateCircle(circle);
-} else {
-  circle.classList.remove("active");
-  deactivateCircle(circle);
-}
+        nextBtn.disabled = count === totalCircles;
+        nextBtn.style.opacity = count === totalCircles ? "0.5" : "1";
+        nextBtn.style.cursor =
+          count === totalCircles ? "not-allowed" : "pointer";
 
-}
+        // 2. Update tracker bar width smoothly
+        // 0 steps = 0%, 1 step = 0% (first circle), 2 = 25%, 3 = 50%, 4 = 75%, 5 = 100%
+        const progressPercentage =
+          count <= 1 ? 0 : ((count - 1) / (totalCircles - 1)) * 100;
+        tracker.style.width = `${progressPercentage}%`;
 
-// Progress Width
-const tracker = document.getElementById(“tracker”);
-tracker.style.width = ${((currentStep - 1) / (totalSteps - 1)) * 100}%;
-
-// Buttons
-const prevBtn = document.getElementById(“prev”);
-const nextBtn = document.getElementById(“next”);
-
-prevBtn.disabled = currentStep === 1;
-nextBtn.disabled = currentStep === totalSteps;
-
-prevBtn.style.opacity = prevBtn.disabled ? “0.5" : “1”;
-nextBtn.style.opacity = nextBtn.disabled ? “0.5" : “1”;
-}
+        // 3. Highlight active circles up to current count
+        for (let i = 1; i <= totalCircles; i++) {
+          const circle = document.getElementById(`circle-${i}`);
+          if (i <= count) {
+            circle.style.borderColor = "green";
+            circle.style.backgroundColor = "#e8f5e9";
+            circle.style.color = "green";
+          } else {
+            circle.style.borderColor = "#e0e0e0";
+            circle.style.backgroundColor = "white";
+            circle.style.color = "black";
+          }
+        }
+      }

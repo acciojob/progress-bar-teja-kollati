@@ -1,4 +1,98 @@
-  .circle {
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.container {
+    height: 200px;
+    width: 500px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: relative;
+}
+
+#progress,
+#tracker {
+    height: 6px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 0;
+}
+
+#progress {
+    width: 100%;
+    background-color: #e0e0e0;
+}
+
+#tracker {
+    width: 0%;
+    background-color: green;
+    transition: width 0.4s ease;
+}
+
+.circle {
+    height: 46px;
+    width: 46px;
+
+    border: 3px solid #e0e0e0;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: white;
+    color: black;
+    z-index: 1;
+
+    transition: all 0.3s ease;
+}
+
+.circle.active {
+    border-color: green;
+    background-color: #e8f5e9;
+    color: green;
+}
+
+.button-container {
+    display: flex;
+    gap: 30px;
+}
+
+button {
+    padding: 10px 25px;
+    border: none;
+    background-color: green;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: opacity 0.3s ease;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+.circle {
 	height: 60px;
 	width: 60px;
 	border: 3px solid #e0e0e0;
